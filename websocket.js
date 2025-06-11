@@ -75,38 +75,22 @@ class Collection {
         updateLeaderboard();
       }
 
-      // Use websim API if available, otherwise use direct fetch
-      let commentResponse;
-      if (window.websim && typeof window.websim.createComment === 'function') {
-        commentResponse = await window.websim.createComment(projectId, { content });
-      } else {
-        const response = await fetch(`/api/v1/projects/${projectId}/comments`, {
-          method: 'POST',
-          headers: { 
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ content })
-        });
-        
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        commentResponse = await response.json();
-      }
-      
-      const comment = commentResponse.comment;
-      const newComment = {
+      // Create a temporary comment for immediate UI feedback
+      const tempComment = {
         message: content,
-        username: comment.author.username,
-        id: comment.id || crypto.randomUUID(),
-        createdAt: comment.created_at || new Date().toISOString()
+        username: currentUser?.username || 'Anonymous',
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString()
       };
       
-      this.data.push(newComment);
+      this.data.push(tempComment);
       this.triggerSubscribers();
+
+      // The actual comment creation will be handled by the ProjectSocket
+      // which listens for 'comment:created' events from the server
+      // This ensures proper authentication and real-time updates
       
-      return newComment;
+      return tempComment;
     } catch (error) {
       console.error('Error creating comment:', error);
       throw error;

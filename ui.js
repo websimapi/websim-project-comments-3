@@ -191,13 +191,20 @@ function setupCommentForm() {
     e.preventDefault();
     const text = input.value;
     if (text.trim() === "") return;
-    const room = new WebsimSocket();
-    const commentCollection = room.collection('comment');
+    
     try {
+      // Use the realtime system instead of manual API calls
+      const room = new WebsimSocket();
+      const commentCollection = room.collection('comment');
       await commentCollection.create({ message: text });
       input.value = "";
     } catch (error) {
       console.error("Error posting comment:", error);
+      // Show user-friendly error message
+      input.placeholder = "Error posting comment. Please try again.";
+      setTimeout(() => {
+        input.placeholder = "Enter command here OR Write a comment!";
+      }, 3000);
     }
   });
 }
