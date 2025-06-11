@@ -75,22 +75,27 @@ class Collection {
         updateLeaderboard();
       }
 
-      // Create a temporary comment for immediate UI feedback
-      const tempComment = {
-        message: content,
-        username: currentUser?.username || 'Anonymous',
-        id: crypto.randomUUID(),
-        createdAt: new Date().toISOString()
-      };
-      
-      this.data.push(tempComment);
-      this.triggerSubscribers();
+      // Use the proper API call that works with the ProjectSocket system
+      const response = await fetch(`/api/v1/projects/${projectId}/comments`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          content: content
+        })
+      });
 
-      // The actual comment creation will be handled by the ProjectSocket
-      // which listens for 'comment:created' events from the server
-      // This ensures proper authentication and real-time updates
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result = await response.json();
       
-      return tempComment;
+      // The comment will be automatically added to the UI via the ProjectSocket 'comment:created' event
+      // so we don't need to manually add it to this.data here
+      
+      return result.comment;
     } catch (error) {
       console.error('Error creating comment:', error);
       throw error;
