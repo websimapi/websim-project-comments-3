@@ -1,0 +1,100 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Comments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script src="realtime.js"></script>
+  <main>
+    <svg class="bounce-arrow" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="32,0 12,20 52,20" fill="#1a73e8"/>
+      <rect x="28" y="20" width="8" height="44" fill="#1a73e8"/>
+    </svg>
+    <div id="leaderboard" class="leaderboard">
+      <h2>Top Commenters</h2>
+      <div class="leaderboard-list"></div>
+    </div>
+    <h1 class="cta">LIKE + COMMENT TO EFFECT THE GAME</h1>
+    <div id="avatar-space" class="avatar-container"></div>
+    <div id="controls-container" class="controls-container">
+      <div class="audio-controls">
+        <button id="start-button" class="control-button">Start</button>
+        <button id="mute-button" class="control-button">🔊</button>
+      </div>
+      <div id="command-wrapper">
+        <div id="emoji-command-list" class="emoji-command-list">
+          <button class="emoji-command" data-command="move up" title="Move Up">⬆️</button>
+          <button class="emoji-command" data-command="move down" title="Move Down">⬇️</button>
+          <button class="emoji-command" data-command="move left" title="Move Left">⬅️</button>
+          <button class="emoji-command" data-command="move right" title="Move Right">➡️</button>
+          <button class="emoji-command" data-command="jump" title="Jump">🏃</button>
+          <button class="emoji-command" data-command="rotate" title="Rotate">🔄</button>
+          <button class="emoji-command" data-command="grow" title="Grow">📈</button>
+          <button class="emoji-command" data-command="shrink" title="Shrink">📉</button>
+          <button class="emoji-command" data-command="dance" title="Dance">💃</button>
+          <button class="emoji-command" data-command="flip" title="Flip">🤸</button>
+          <button class="emoji-command" data-command="blink" title="Blink">😉</button>
+          <button class="emoji-command" data-command="wiggle" title="Wiggle">🐍</button>
+          <button class="emoji-command" data-command="color rainbow" title="Color Rainbow">🌈</button>
+          <button class="emoji-command" data-command="shake" title="Shake">🌪️</button>
+          <button class="emoji-command" data-command="pulse" title="Pulse">💓</button>
+          <button class="emoji-command" data-command="flash" title="Flash">⚡️</button>
+          <button class="emoji-command" data-command="spin" title="Spin">💫</button>
+          <button class="emoji-command" data-command="bounce" title="Bounce">⚡</button>
+          <button class="emoji-command" data-command="wave" title="Wave">🌊</button>
+          <button class="emoji-command" data-command="drift" title="Drift">🌀</button>
+          <button class="emoji-command" data-command="fade" title="Fade">👻</button>
+        </div>
+        <button id="toggle-command-help" class="control-button small-button">Show Commands</button>
+        <div id="command-list" class="command-list">
+          <h2>Available Commands</h2>
+          <ul>
+            <li><strong>move up</strong>: Moves your avatar upward.</li>
+            <li><strong>move down</strong>: Moves your avatar downward.</li>
+            <li><strong>move left</strong>: Moves your avatar to the left.</li>
+            <li><strong>move right</strong>: Moves your avatar to the right.</li>
+            <li><strong>jump</strong>: Makes your avatar jump.</li>
+            <li><strong>rotate</strong>: Toggles continuous 360° rotation on your avatar.</li>
+            <li><strong>grow</strong>: Toggles continuous growing animation on your avatar.</li>
+            <li><strong>shrink</strong>: Toggles continuous shrinking animation on your avatar.</li>
+            <li><strong>dance</strong>: Toggles continuous dance movements on your avatar.</li>
+            <li><strong>flip</strong>: Toggles horizontal flipping once every few seconds.</li>
+            <li><strong>blink</strong>: Toggles continuous blinking.</li>
+            <li><strong>wiggle</strong>: Toggles continuous wiggling.</li>
+            <li>
+              <strong>color</strong>: Applies a color tint to your avatar. Usage examples:
+              <ul>
+                <li><strong>color</strong>: Applies a random tint.</li>
+                <li><strong>color blue</strong>: Applies a blue tint.</li>
+                <li><strong>color rainbow</strong>: Applies an animated rainbow holographic tint.</li>
+              </ul>
+            </li>
+            <li><strong>shake</strong>: Toggles continuous shaking.</li>
+            <li><strong>pulse</strong>: Toggles continuous pulsing.</li>
+            <li><strong>flash</strong>: Toggles continuous flashing.</li>
+            <li><strong>spin</strong>: Toggles continuous spinning animation.</li>
+            <li><strong>bounce</strong>: Toggles continuous bouncing animation.</li>
+            <li><strong>wave</strong>: Toggles continuous wave motion.</li>
+            <li><strong>drift</strong>: Toggles continuous circular drifting motion.</li>
+            <li><strong>fade</strong>: Toggles continuous fade in/out effect.</li>
+          </ul>
+        </div>
+        <form id="comment-form" class="comment-form">
+          <input id="comment-input" type="text" placeholder="Enter command here OR Write a comment!" />
+          <button type="submit" id="submit-comment">Send</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <audio id="background-music" loop>
+    <source src="Hatsune Miku sings _Ievan Polkka_.mp3" type="audio/mpeg">
+  </audio>
+  <script src="websocket.js"></script>
+  <script src="commands.js"></script>
+  <script src="ui.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
