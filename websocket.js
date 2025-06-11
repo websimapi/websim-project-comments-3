@@ -63,39 +63,13 @@ class Collection {
 
   async create(data) {
     try {
-      const project = await window.websim.getCurrentProject();
-      const projectId = project.id;
-      const content = data.message.trim();
-      
-      // Get the current user's username
-      const currentUser = await window.websim.getCurrentUser();
-      if (currentUser && currentUser.username) {
-        // Increment activity count for the current user
-        userActivityCount.set(currentUser.username, (userActivityCount.get(currentUser.username) || 0) + 1);
-        updateLeaderboard();
-      }
-
-      // Use the proper API call that works with the ProjectSocket system
-      const response = await fetch(`/api/v1/projects/${projectId}/comments`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          content: content
-        })
+      // Use the realtime system instead of manual API calls
+      const room = new WebsimSocket();
+      const result = await room.collection('comment').create({
+        message: data.message
       });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const result = await response.json();
       
-      // The comment will be automatically added to the UI via the ProjectSocket 'comment:created' event
-      // so we don't need to manually add it to this.data here
-      
-      return result.comment;
+      return result;
     } catch (error) {
       console.error('Error creating comment:', error);
       throw error;

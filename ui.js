@@ -195,8 +195,7 @@ function setupCommentForm() {
     try {
       // Use the realtime system instead of manual API calls
       const room = new WebsimSocket();
-      const commentCollection = room.collection('comment');
-      await commentCollection.create({ message: text });
+      await room.collection('comment').create({ message: text });
       input.value = "";
     } catch (error) {
       console.error("Error posting comment:", error);
